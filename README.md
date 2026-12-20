@@ -13,8 +13,14 @@
   <img src="https://img.shields.io/badge/Vite-591C20?style=flat-square&logo=vite&logoColor=white">
   <img src="https://img.shields.io/badge/JavaScript-591C20?style=flat-square&logo=javascript&logoColor=white">
   <img src="https://img.shields.io/badge/CSS-591C20?style=flat-square&logo=css&logoColor=white">
+  <img src="https://img.shields.io/badge/GitHub_Pages-591C20?style=flat-square&logo=github&logoColor=white">
+  <img src="https://img.shields.io/badge/GitHub_Actions-591C20?style=flat-square&logo=githubactions&logoColor=white">
 
-  <br>
+  <br><br>
+
+  <a href="https://amigoinvisible.ainarauranga.com"><strong>🎁 Live Demo</strong></a>
+  ·
+  <a href="./docs/Amigo_Invisible_Club_Memoria_Tecnica.pdf">Memoria técnica</a>
 
 </div>
 
@@ -25,6 +31,8 @@ Amigo Invisible Club es una aplicación web desarrollada con React que facilita 
 La aplicación permite gestionar participantes, establecer un presupuesto máximo, registrar sus intereses y realizar un sorteo aleatorio. Además, incorpora un catálogo de productos con filtros y recomendaciones basadas en los gustos y el presupuesto del destinatario asignado.
 
 El proyecto se desarrolla exclusivamente en el frontend, sin backend propio ni una base de datos. La información de los participantes del sorteo se conserva mediante localStorage y los productos se obtienen a través de una API REST externa.
+
+La aplicación está publicada en GitHub Pages mediante un subdominio personalizado y cuenta con un sistema de despliegue automatizado mediante GitHub Actions.
 
 ## Índice
 
@@ -40,6 +48,7 @@ El proyecto se desarrolla exclusivamente en el frontend, sin backend propio ni u
 - [API externa](#api-externa)
 - [Diseño e identidad visual](#diseño-e-identidad-visual)
 - [Control de versiones](#control-de-versiones)
+- [Despliegue](#despliegue)
 - [Limitaciones](#limitaciones)
 - [Futuras mejoras](#futuras-mejoras)
 - [Documentación](#documentación)
@@ -103,6 +112,8 @@ El proyecto se desarrolla exclusivamente en el frontend, sin backend propio ni u
 | Lucide React | Iconografía de la interfaz. |
 | Oxlint | Análisis estático y revisión del código. |
 | Git y GitHub | Control de versiones y gestión del desarrollo. |
+| GitHub Actions | Automatización de la compilación y el despliegue. |
+| GitHub Pages | Alojamiento y publicación de la aplicación web. |
 
 ## Instalación y ejecución
 
@@ -116,7 +127,7 @@ El proyecto se desarrolla exclusivamente en el frontend, sin backend propio ni u
 ### Clonar el repositorio
 
 ```bash
-git clone https://github.com/ainara17/amigo-invisible-club
+git clone https://github.com/ainarauranga/amigo-invisible-club
 cd amigo-invisible-club
 ```
 
@@ -134,7 +145,17 @@ npm run dev
 
 Acceder a la dirección local indicada en la terminal.
 
-<br>
+### Compilar el proyecto para producción
+
+```bash
+npm run build
+```
+
+### Previsualizar la versión de producción
+
+```bash
+npm run preview
+```
 
 No es necesario configurar un servidor backend, una base de datos ni una API key.
 
@@ -162,14 +183,16 @@ El catálogo también puede utilizarse de forma independiente, sin necesidad de 
 
 ## Páginas y rutas
 
-La navegación se gestiona mediante React Router, utilizando rutas anidadas y un layout compartido con `Outlet`.
+La navegación se gestiona mediante React Router, utilizando `createHashRouter`, rutas anidadas y un layout compartido con `Outlet`.
+
+El uso de `createHashRouter` adapta la navegación al alojamiento estático de GitHub Pages y evita errores 404 al recargar las rutas internas.
 
 | Ruta | Página | Responsabilidad |
 |---|---|---|
-| `/` | HomePage | Presentación de la aplicación y explicación de su funcionamiento. |
-| `/draw` | DrawPage | Configuración del presupuesto, participantes y generación del sorteo. |
-| `/results` | ResultsPage | Consulta y revelación de los destinatarios. |
-| `/products` | ProductsPage | Catálogo, filtros y recomendaciones de regalos. |
+| `/#/` | HomePage | Presentación de la aplicación y explicación de su funcionamiento. |
+| `/#/draw` | DrawPage | Configuración del presupuesto, participantes y generación del sorteo. |
+| `/#/results` | ResultsPage | Consulta y revelación de los destinatarios. |
+| `/#/products` | ProductsPage | Catálogo, filtros y recomendaciones de regalos. |
 
 El componente `MainLayout` permite reutilizar el navbar y el footer en todas las páginas.
 
@@ -179,49 +202,24 @@ El proyecto sigue el principio de separación de responsabilidades, diferenciand
 
 ```text
 amigo-invisible-club/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── docs/
+│   ├── HeroAmigoInvisible.png
 │   └── Amigo_Invisible_Club_Memoria_Tecnica.pdf
 ├── public/
 │   └── favicon.svg
 ├── src/
 │   ├── assets/
 │   ├── components/
-│   │   ├── Hero/
-│   │   ├── layout/
-│   │   │   ├── NavBar/
-│   │   │   └── Footer/
-│   │   ├── draw/
-│   │   │   ├── ParticipantsForm/
-│   │   │   ├── ParticipantsList/
-│   │   │   └── GiftReveal/
-│   │   └── products/
-│   │       ├── ProductCard/
-│   │       ├── ProductFilters/
-│   │       └── RecipientPanel/
 │   ├── context/
-│   │   └── DrawContext.jsx
 │   ├── hooks/
-│   │   ├── useLocalStorage.js
-│   │   ├── useCategories.js
-│   │   ├── useProducts.js
-│   │   └── useProductFilters.js
 │   ├── layouts/
-│   │   └── MainLayout/
 │   ├── pages/
-│   │   ├── HomePage/
-│   │   ├── DrawPage/
-│   │   ├── ResultsPage/
-│   │   ├── ProductsPage/
-│   │   └── index.jsx
 │   ├── services/
-│   │   └── productsService.js
 │   ├── utils/
-│   │   ├── generateDraw.js
-│   │   ├── formatInterests.js
-│   │   └── formatPrice.js
 │   ├── styles/
-│   │   ├── index.css
-│   │   └── variables.css
 │   ├── router.jsx
 │   └── main.jsx
 ├── .gitignore
@@ -248,26 +246,30 @@ amigo-invisible-club/
 | `utils` | Funciones auxiliares y lógica independiente. |
 | `styles` | Variables CSS, reset y estilos generales. |
 | `docs` | Documentación técnica del proyecto. |
+| `.github/workflows` | Configuración del despliegue automatizado. |
 
-Cada página y componente dispone de su propio directorio, agrupando su archivo JSX y su correspondiente CSS Module.
+Los estilos específicos de las páginas y los componentes se gestionan mediante CSS Modules, evitando conflictos entre clases y facilitando el mantenimiento del código.
 
 ## Componentes principales
 
+La interfaz se divide en componentes funcionales que permiten reutilizar elementos visuales y distribuir las responsabilidades de la aplicación.
+
 | Componente | Responsabilidad |
 |---|---|
-| NavBar | Gestionar la navegación principal y el comportamiento visual al hacer scroll. |
-| Footer | Mostrar información del proyecto y enlaces de navegación. |
-| Hero | Presentar la aplicación mediante una composición visual interactiva. |
-| ParticipantsForm | Recoger y validar los datos de los participantes. |
-| ParticipantsList | Mostrar y eliminar participantes. |
-| GiftReveal | Mostrar el destinatario asignado y su información. |
-| ProductCard | Representar la información de un producto. |
-| ProductFilters | Gestionar los controles de búsqueda, filtrado y ordenación. |
-| RecipientPanel | Mostrar los intereses y presupuesto del destinatario activo. |
+| NavBar | Navegación principal entre las páginas. |
+| Footer | Información general y enlaces de navegación. |
+| Hero | Presentación visual de la aplicación mediante un efecto parallax. |
+| HowItWorks | Explicación del funcionamiento de la aplicación. |
+| ParticipantsForm | Formulario de registro de participantes e intereses. |
+| ParticipantsList | Visualización y gestión de los participantes. |
+| GiftReveal | Revelación del destinatario asignado. |
+| ProductCard | Representación visual de los productos. |
+| ProductFilters | Gestión de los controles de búsqueda y filtrado. |
+| RecipientPanel | Visualización de la información del destinatario activo. |
 
 ## Aspectos técnicos destacados
 
-### Hooks de React
+### Hooks nativos
 
 | Hook | Aplicación |
 |---|---|
@@ -398,7 +400,7 @@ El objetivo es transmitir una sensación cálida, nostálgica y elegante, alejá
 
 La interfaz se adapta a diferentes tamaños de pantalla mediante Flexbox, CSS Grid y media queries.
 
-También se han incorporado medidas básicas de accesibilidad, como etiquetas asociadas a los formularios, descripciones accesibles en botones con iconos y textos alternativos adecuados para las imágenes.
+Se han incorporado medidas básicas de accesibilidad, como etiquetas asociadas a los formularios, descripciones accesibles en botones con iconos y textos alternativos para las imágenes.
 
 ## Control de versiones
 
@@ -408,8 +410,8 @@ El desarrollo se ha organizado mediante una metodología basada en Git Flow y Co
 
 | Rama | Responsabilidad |
 |---|---|
-| `main` | Versión estable del proyecto. |
-| `develop` | Rama principal de integración y desarrollo. |
+| `main` | Versión estable del proyecto y rama de despliegue automático. |
+| `dev` | Rama principal de integración y desarrollo. |
 | `feature/*` | Desarrollo de funcionalidades y diseño visual. |
 | `refactor/*` | Limpieza y reorganización del código. |
 | `docs` | Elaboración y actualización de la documentación. |
@@ -425,6 +427,56 @@ El desarrollo se ha organizado mediante una metodología basada en Git Flow y Co
 | `refactor` | Reorganización y simplificación del código. |
 | `perf` | Mejoras de rendimiento. |
 | `chore` | Tareas de configuración y mantenimiento. |
+| `ci` | Configuración y mantenimiento de los procesos automatizados de integración y despliegue. |
+
+## Despliegue
+
+La aplicación está alojada en GitHub Pages y es accesible mediante un subdominio personalizado configurado en Namecheap con un registro DNS de tipo CNAME.
+
+El workflow `.github/workflows/deploy.yml` automatiza la publicación cada vez que se actualiza la rama `main`. También permite iniciar el despliegue manualmente.
+
+### Proceso de despliegue
+
+1. Descarga del código fuente del repositorio.
+2. Configuración del entorno de Node.js 22.
+3. Instalación de las dependencias mediante `npm ci`.
+4. Compilación del proyecto mediante `npm run build`.
+5. Preparación de la carpeta `dist` como artefacto de despliegue.
+6. Publicación de la aplicación en GitHub Pages.
+
+```text
+feature/* → dev → main
+                   │
+                   ▼
+             GitHub Actions
+                   │
+                   ▼
+              npm ci
+                   │
+                   ▼
+             npm run build
+                   │
+                   ▼
+                 dist/
+                   │
+                   ▼
+             GitHub Pages
+                   │
+                   ▼
+          Dominio personalizado
+```
+
+La carpeta `dist` está excluida del control de versiones mediante `.gitignore`, ya que se genera automáticamente durante el despliegue.
+
+### Configuración del alojamiento
+
+- GitHub Pages como servicio de alojamiento estático.
+- GitHub Actions para la automatización del despliegue.
+- Subdominio personalizado mediante un registro DNS de tipo CNAME.
+- Navegación adaptada al alojamiento estático mediante `createHashRouter`.
+- Configuración de Vite con la ruta base `/`.
+
+Esta configuración permite publicar nuevas versiones de la aplicación sin necesidad de realizar un despliegue manual.
 
 ## Limitaciones
 
@@ -454,6 +506,7 @@ El desarrollo se ha organizado mediante una metodología basada en Git Flow y Co
 - Implementar mecanismos de caché para reducir la dependencia de la API.
 - Optimizar el peso de los recursos gráficos.
 - Incorporar soporte multilingüe.
+- Mejorar la adaptación de la interfaz a dispositivos móviles.
 - Implementar pruebas automatizadas.
 
 ## Documentación
