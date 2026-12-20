@@ -1,9 +1,8 @@
-import { createBrowserRouter } from "react-router-dom";
-import {HomePage, DrawPage, ProductsPage, ResultsPage} from "./pages/index.jsx";
+import { createHashRouter } from "react-router-dom";
+import { HomePage, DrawPage, ProductsPage, ResultsPage } from "./pages/index.jsx";
 import MainLayout from "./layouts/MainLayout/MainLayout.jsx";
 
-
-const router = createBrowserRouter([
+const router = createHashRouter([
     {
         path: "/",
         element: <MainLayout />,
@@ -22,10 +21,10 @@ const router = createBrowserRouter([
             },
             {
                 path: "products",
-                element: <ProductsPage />
+                element: <ProductsPage />,
             }
         ]
-
     },
 ]);
+
 export default router;
