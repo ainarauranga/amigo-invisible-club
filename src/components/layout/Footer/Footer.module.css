@@ -234,7 +234,7 @@
     }
 
     .container {
-        gap: var(--spacing-lg);
+        gap: var(--spacing-xl);
     }
 
     .brandName {
@@ -248,4 +248,9 @@
     .bottom {
         margin-top: var(--spacing-xl);
     }
+    .section{
+        margin-bottom: 1rem;
+    }
+
+   
 }
